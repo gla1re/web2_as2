@@ -11,8 +11,8 @@ function create(data){
     const profile={
         id:nextID,
         name:data.name,
-        email:data.emaill,
-        pro_title:data.pro_title,
+        email:data.email,
+        title:data.title,
         bio:data.bio
     };
     nextID++;
@@ -26,12 +26,12 @@ function update(id,data){
     }
     profile.name=data.name;
     profile.email=data.email;
-    profile.pro_title=data.pro_title;
+    profile.title=data.title;
     profile.bio=data.bio;
     return profile;
 }
 function remove(id,data){
-    const index=profiles.findInddex((item)=>item.id===id);
+    const index=profiles.findIndex((item)=>item.id===id);
     if(index===-1){
         return false;
     }
