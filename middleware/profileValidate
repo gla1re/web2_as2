@@ -1,0 +1,16 @@
+function profileValidate(req,res,next){
+    const body=req.body || {};
+    const fields=['name','email','title','biography'];
+    for(let i=0; i<fields.length; i++){
+        const value=body[fields[i]];
+        if(typeof value!=='string' || value.trim()===''){
+            return res.status(400).json({error:'Field'+fields[i]+'is required'});
+        }
+    }
+    if(!body.email.includes('@')){
+        return res.status(400).json({error:'Email isnt valid'});
+    }
+    next();
+}
+
+module.exports=profileValidate;
